@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《AI除了聊天还能做什么？》课后反馈问卷 - Explorer SolveLab</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-sea-blue: #003d5c;
+            --explorer-blue: #006a8e;
+            --vitality-orange: #ff914d;
+            --dawn-orange: #ffb380;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --medium-gray: #6c757d;
+            --dark-gray: #2c3e50;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, var(--deep-sea-blue) 0%, var(--explorer-blue) 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--dark-gray);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 61, 92, 0.15);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--deep-sea-blue) 0%, var(--explorer-blue) 70%, var(--vitality-orange) 100%);
+            color: var(--white);
+            padding: 50px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 200px;
+            height: 200px;
+            background: var(--vitality-orange);
+            border-radius: 50%;
+            opacity: 0.1;
+            transform: rotate(45deg);
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            width: 100px;
+            height: 100px;
+            background: var(--dawn-orange);
+            border-radius: 50%;
+            opacity: 0.15;
+        }
+
+        .brand-info {
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand-logo {
+            font-size: 16px;
+            font-weight: 500;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .brand-tagline {
+            font-size: 14px;
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin: 20px 0 10px 0;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .orange-accent {
+            color: var(--vitality-orange);
+            font-weight: 600;
+        }
+
+        .form-container {
+            padding: 50px 40px;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #e9ecef;
+            border-radius: 2px;
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--explorer-blue), var(--vitality-orange));
+            border-radius: 2px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .section {
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            left: -40px;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--vitality-orange), var(--dawn-orange));
+            border-radius: 2px;
+        }
+
+        .section-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--vitality-orange);
+            color: var(--white);
+            border-radius: 50%;
+            font-weight: 600;
+            font-size: 14px;
+            margin-right: 12px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--deep-sea-blue);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--deep-sea-blue);
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .required {
+            color: var(--vitality-orange);
+            font-weight: 700;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--vitality-orange);
+            box-shadow: 0 0 0 4px rgba(255, 145, 77, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .radio-group, .checkbox-group {
+            display: grid;
+            gap: 16px;
+        }
+
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+            padding: 18px 20px;
+            background: var(--light-gray);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .radio-option::before, .checkbox-option::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, var(--vitality-orange), var(--dawn-orange));
+            opacity: 0.1;
+            transition: width 0.3s ease;
+        }
+
+        .radio-option:hover, .checkbox-option:hover {
+            background: #f1f3f4;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 61, 92, 0.08);
+        }
+
+        .radio-option:hover::before, .checkbox-option:hover::before {
+            width: 100%;
+        }
+
+        .radio-option.selected, .checkbox-option.selected {
+            background: rgba(255, 145, 77, 0.05);
+            border-color: var(--vitality-orange);
+            color: var(--deep-sea-blue);
+            font-weight: 500;
+        }
+
+        .radio-option.selected::before, .checkbox-option.selected::before {
+            width: 100%;
+            opacity: 0.15;
+        }
+
+        .radio-option input, .checkbox-option input {
+            margin-right: 15px;
+            transform: scale(1.3);
+            accent-color: var(--vitality-orange);
+        }
+
+        .other-input {
+            margin-top: 12px;
+            margin-left: 40px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .submit-section {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #f1f3f4;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--deep-sea-blue) 0%, var(--explorer-blue) 50%, var(--vitality-orange) 100%);
+            color: var(--white);
+            border: none;
+            padding: 20px 60px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            min-width: 200px;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 145, 77, 0.4);
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:disabled {
+            background: var(--medium-gray);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--white);
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .message {
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+            border: 2px solid #b5d2ba;
+        }
+
+        .error-message {
+            background: linear-gradient(135deg, #f8d7da, #f1b5bb);
+            color: #721c24;
+            border: 2px solid #e2a4a8;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, var(--light-gray), #e9ecef);
+            padding: 30px 40px;
+            text-align: center;
+            color: var(--medium-gray);
+            font-size: 14px;
+        }
+
+        .footer-brand {
+            font-weight: 600;
+            color: var(--deep-sea-blue);
+            margin-bottom: 8px;
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--vitality-orange);
+            opacity: 0.05;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .circle-1 {
+            width: 60px;
+            height: 60px;
+            top: 20%;
+            right: 10%;
+            animation-delay: 0s;
+        }
+
+        .circle-2 {
+            width: 40px;
+            height: 40px;
+            bottom: 30%;
+            left: 5%;
+            animation-delay: 2s;
+        }
+
+        .circle-3 {
+            width: 80px;
+            height: 80px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* 添加错误状态样式 */
+        .form-input.error, .radio-option.error, .checkbox-option.error {
+            border-color: #dc3545 !important;
+            box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1) !important;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 40px 25px;
+            }
+            
+            .header h1 {
+                font-size: 26px;
+            }
+            
+            .form-container {
+                padding: 40px 25px;
+            }
+
+            .section::before {
+                left: -25px;
+            }
+
+            .footer {
+                padding: 25px;
+            }
+
+            .submit-btn {
+                padding: 18px 40px;
+                font-size: 16px;
+            }
+        }
+
+        /* 优化移动端体验 */
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 20px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .section-number {
+                margin-right: 0;
+            }
+
+            .radio-option, .checkbox-option {
+                padding: 15px;
+            }
+
+            .other-input {
+                margin-left: 30px;
+            }
+
+            .submit-btn {
+                width: 100%;
+                padding: 20px;
+            }
+        }
+
+        /* 加载动画优化 */
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .submit-btn:disabled {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        /* 调试信息样式 */
+        .debug-info {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="floating-elements">
+            <div class="floating-circle circle-1"></div>
+            <div class="floating-circle circle-2"></div>
+            <div class="floating-circle circle-3"></div>
+        </div>
+
+        <div class="header">
+            <div class="brand-info">
+                <div class="brand-logo">Explorer SolveLab | 博思·解法</div>
+                <div class="brand-tagline">科技驱动探索，让决策更轻松</div>
+            </div>
+            <h1>《AI除了聊天还能做什么？》</h1>
+            <div class="subtitle">课后反馈问卷 · <span class="orange-accent">多选优化版</span></div>
+        </div>
+
+        <div class="form-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <!-- 调试信息面板 -->
+            <div class="debug-info" id="debugInfo">调试信息将显示在这里...</div>
+            <button type="button" onclick="toggleDebug()" style="margin-bottom: 20px; padding: 5px 10px; font-size: 12px;">显示/隐藏调试信息</button>
+
+            <div class="success-message message" id="successMessage">
+                <strong>🎉 感谢您的宝贵反馈！</strong><br>
+                您的回答已成功提交，这将帮助我们不断优化课程质量。
+            </div>
+            <div class="error-message message" id="errorMessage">
+                <strong>❌ 提交遇到问题</strong><br>
+                请检查网络连接或稍后重试，如持续出现问题请联系我们。
+            </div>
+
+            <form id="surveyForm">
+                <!-- 基本信息 -->
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="section-number">1</span>
+                        基本信息
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="name">您的姓名/昵称（可选）</label>
+                        <input type="text" id="name" name="name" class="form-input" placeholder="请输入您的姓名或昵称">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">您的岗位/角色 <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="position" value="管理者/负责人" required>
+                                <span>管理者/负责人</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="position" value="普通职员" required>
+                                <span>普通职员</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="position" value="技术/产品" required>
+                                <span>技术/产品</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="position" value="other" required>
+                                <span>其他（请注明）</span>
+                                <input type="text" name="positionOther" class="form-input other-input" placeholder="请具体说明您的岗位" style="display:none;">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 学习前后对比 -->
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="section-number">2</span>
+                        学习前后对比
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">课前：您对"AI能做什么"的了解程度 <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="beforeLevel" value="几乎不了解，只知道能聊天" required>
+                                <span>几乎不了解，只知道能聊天</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="beforeLevel" value="有些了解，但很零散" required>
+                                <span>有些了解，但很零散</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="beforeLevel" value="比较了解，知道一些常见用法" required>
+                                <span>比较了解，知道一些常见用法</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="beforeLevel" value="已经能在工作中用" required>
+                                <span>已经能在工作中用</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">课后：您对"AI能做什么"的了解程度 <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="afterLevel" value="依旧模糊" required>
+                                <span>依旧模糊</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="afterLevel" value="有了整体概念" required>
+                                <span>有了整体概念</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="afterLevel" value="能具体说出2–3个场景" required>
+                                <span>能具体说出2–3个场景</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="afterLevel" value="已经打算立刻在工作中尝试" required>
+                                <span>已经打算立刻在工作中尝试</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 课程效果与体验 -->
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="section-number">3</span>
+                        课程效果与体验
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">今天课程中，哪个环节对您帮助最大？（多选）<span class="required">*</span></label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="helpfulSections" value="现场直演（DeepSeek数据分析）">
+                                <span>现场直演（DeepSeek数据分析）</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="helpfulSections" value="现场直演（元宝图片生成）">
+                                <span>现场直演（元宝图片生成）</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="helpfulSections" value="提示词小抄/速查卡">
+                                <span>提示词小抄/速查卡</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="helpfulSections" value="贴图展示（学习概念/找菜谱/润色文章）">
+                                <span>贴图展示（学习概念/找菜谱/润色文章）</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="helpfulSections" value="other">
+                                <span>其他</span>
+                                <input type="text" name="helpfulSectionsOther" class="form-input other-input" placeholder="请具体说明对您帮助最大的环节" style="display:none;">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="advantages">您觉得课程在哪些方面做得比较好？</label>
+                        <textarea id="advantages" name="advantages" class="form-input form-textarea" placeholder="请分享您对课程优点的看法和感受..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="improvements">您觉得课程在哪些方面还可以改进？</label>
+                        <textarea id="improvements" name="improvements" class="form-input form-textarea" placeholder="请提出您宝贵的改进建议，帮助我们做得更好..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">您认为这节课是否达到了预期目标？<br><small>（让AI小白了解AI还能做什么，并能上手1–2个场景）</small> <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="goalAchievement" value="完全达到" required>
+                                <span>完全达到</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="goalAchievement" value="基本达到" required>
+                                <span>基本达到</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="goalAchievement" value="一般" required>
+                                <span>一般</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="goalAchievement" value="未达到" required>
+                                <span>未达到</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 后续学习与兴趣 -->
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="section-number">4</span>
+                        后续学习与兴趣
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">如果未来还有类似课程，您希望关注哪些方向？（多选）</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="futureInterests" value="办公效率（写报告/做表格/总结）">
+                                <span>办公效率（写报告/做表格/总结）</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="futureInterests" value="行业信息检索与分析">
+                                <span>行业信息检索与分析</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="futureInterests" value="创意与内容生成（海报/短视频/脚本）">
+                                <span>创意与内容生成（海报/短视频/脚本）</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="futureInterests" value="数据分析与自动化">
+                                <span>数据分析与自动化</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="futureInterests" value="AI结合业务场景（定制案例）">
+                                <span>AI结合业务场景（定制案例）</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="futureInterests" value="other">
+                                <span>其他</span>
+                                <input type="text" name="futureInterestsOther" class="form-input other-input" placeholder="请描述您希望学习的其他方向" style="display:none;">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">您对进阶课程/工作坊的兴趣程度 <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="advancedInterest" value="很感兴趣，愿意报名" required>
+                                <span>很感兴趣，愿意报名</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="advancedInterest" value="有兴趣，想进一步了解" required>
+                                <span>有兴趣，想进一步了解</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="advancedInterest" value="视时间/价格情况而定" required>
+                                <span>视时间/价格情况而定</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="advancedInterest" value="暂时没有兴趣" required>
+                                <span>暂时没有兴趣</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">您是否愿意关注并获取更多学习资源？（多选）</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="followResources" value="关注公众号【博思AI商业智库-香港】">
+                                <span>关注公众号【博思AI商业智库-香港】</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="followResources" value="关注B站【博思洞察研究所】">
+                                <span>关注B站【博思洞察研究所】</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="followResources" value="加入AI学习交流群">
+                                <span>加入AI学习交流群</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="followResources" value="暂时不需要">
+                                <span>暂时不需要</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 最后 -->
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="section-number">5</span>
+                        分享您的感受
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="summary">请用一句话总结今天的收获或感受</label>
+                        <textarea id="summary" name="summary" class="form-input form-textarea" placeholder="请分享您今天最大的收获、感悟或对AI应用的新认知..."></textarea>
+                    </div>
+                </div>
+
+                <div class="submit-section">
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        提交反馈问卷
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="footer">
+            <div class="footer-brand">Explorer SolveLab | 博思·解法</div>
+            <div>探索行业，洞见未来 · 科技驱动探索，让决策更轻松</div>
+        </div>
+    </div>
+
+    <script>
+        // Vika API配置
+        const VIKA_CONFIG = {
+            token: 'uskYzTQiPtydAJHfLThKlWe',
+            spaceId: 'spcR8tTnTAraT',
+            datasheetId: 'dstXlC39eE1GNy58KT',
+            baseURL: 'https://vika.cn/fusion/v1'
+        };
+
+        // 调试功能
+        function debugLog(message) {
+            const debugInfo = document.getElementById('debugInfo');
+            const timestamp = new Date().toLocaleTimeString();
+            debugInfo.textContent += `[${timestamp}] ${message}\n`;
+            debugInfo.scrollTop = debugInfo.scrollHeight;
+            console.log(`[DEBUG] ${message}`);
+        }
+
+        function toggleDebug() {
+            const debugInfo = document.getElementById('debugInfo');
+            debugInfo.style.display = debugInfo.style.display === 'none' ? 'block' : 'none';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('surveyForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            const progressFill = document.getElementById('progressFill');
+
+            debugLog('页面初始化完成');
+
+            // 计算并更新进度条
+            function updateProgress() {
+                const requiredFields = form.querySelectorAll('[required]');
+                const filledFields = Array.from(requiredFields).filter(field => {
+                    if (field.type === 'radio') {
+                        return form.querySelector(`input[name="${field.name}"]:checked`);
+                    }
+                    return field.value.trim() !== '';
+                });
+
+                // 检查多选必填项
+                const helpfulSections = form.querySelectorAll('input[name="helpfulSections"]:checked');
+                const hasHelpfulSections = helpfulSections.length > 0;
+
+                let progress = (filledFields.length / requiredFields.length) * 90; // 最多90%
+                if (hasHelpfulSections) progress = Math.min(progress + 10, 100); // 多选题额外10%
+
+                progressFill.style.width = progress + '%';
+            }
+
+            // 监听表单变化更新进度
+            form.addEventListener('input', updateProgress);
+            form.addEventListener('change', updateProgress);
+
+            // 处理单选框和多选框的视觉状态
+            document.addEventListener('change', function(e) {
+                if (e.target.type === 'radio') {
+                    const name = e.target.name;
+                    document.querySelectorAll(`input[name="${name}"]`).forEach(radio => {
+                        const option = radio.closest('.radio-option');
+                        option.classList.toggle('selected', radio.checked);
+                    });
+
+                    // 处理"其他"选项的输入框显示
+                    if (e.target.value === 'other') {
+                        const otherInput = e.target.closest('.radio-option').querySelector('.other-input');
+                        if (otherInput) {
+                            otherInput.style.display = 'block';
+                            otherInput.focus();
+                        }
+                    } else {
+                        // 隐藏同组其他选项的输入框
+                        document.querySelectorAll(`input[name="${name}"]`).forEach(radio => {
+                            if (radio.value === 'other' && !radio.checked) {
+                                const otherInput = radio.closest('.radio-option').querySelector('.other-input');
+                                if (otherInput) {
+                                    otherInput.style.display = 'none';
+                                    otherInput.value = '';
+                                }
+                            }
+                        });
+                    }
+                }
+
+                if (e.target.type === 'checkbox') {
+                    const option = e.target.closest('.checkbox-option');
+                    option.classList.toggle('selected', e.target.checked);
+
+                    // 处理"其他"选项的输入框显示
+                    if (e.target.value === 'other') {
+                        const otherInput = option.querySelector('.other-input');
+                        if (otherInput) {
+                            otherInput.style.display = e.target.checked ? 'block' : 'none';
+                            if (e.target.checked) {
+                                otherInput.focus();
+                            } else {
+                                otherInput.value = '';
+                            }
+                        }
+                    }
+                }
+
+                updateProgress();
+            });
+
+            // 表单提交处理
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault(); // 阻止默认提交行为
+                debugLog('开始表单提交...');
+
+                // 隐藏之前的消息
+                successMessage.style.display = 'none';
+                errorMessage.style.display = 'none';
+
+                // 验证必填项
+                if (!validateForm()) {
+                    debugLog('表单验证失败');
+                    return;
+                }
+
+                // 显示加载状态
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="loading"></span>提交中...';
+
+                try {
+                    // 收集表单数据
+                    const formData = collectFormData();
+                    debugLog(`收集到的表单数据: ${JSON.stringify(formData, null, 2)}`);
+                    
+                    // 提交到Vika
+                    await submitToVika(formData);
+                    
+                    // 显示成功消息
+                    successMessage.style.display = 'block';
+                    form.style.display = 'none';
+                    debugLog('提交成功！');
+                    
+                } catch (error) {
+                    debugLog(`提交失败: ${error.message}`);
+                    console.error('提交失败:', error);
+                    errorMessage.style.display = 'block';
+                    errorMessage.innerHTML = `<strong>❌ 提交遇到问题</strong><br>${error.message || '请检查网络连接或稍后重试'}`;
+                } finally {
+                    // 恢复按钮状态
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '提交反馈问卷';
+                }
+            });
+
+            // 表单验证
+            function validateForm() {
+                let isValid = true;
+                
+                // 清除之前的错误状态
+                document.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+
+                // 验证必填的单选题
+                const requiredRadios = ['position', 'beforeLevel', 'afterLevel', 'goalAchievement', 'advancedInterest'];
+                requiredRadios.forEach(name => {
+                    const checked = form.querySelector(`input[name="${name}"]:checked`);
+                    if (!checked) {
+                        isValid = false;
+                        debugLog(`缺少必填项: ${name}`);
+                        form.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+                            input.closest('.radio-option').classList.add('error');
+                        });
+                    }
+                });
+
+                // 验证必填的多选题
+                const helpfulSections = form.querySelectorAll('input[name="helpfulSections"]:checked');
+                if (helpfulSections.length === 0) {
+                    isValid = false;
+                    debugLog('缺少必填项: helpfulSections');
+                    form.querySelectorAll('input[name="helpfulSections"]').forEach(input => {
+                        input.closest('.checkbox-option').classList.add('error');
+                    });
+                }
+
+                if (!isValid) {
+                    errorMessage.innerHTML = '<strong>❌ 请完成所有必填项</strong><br>请检查标有红色边框的选项';
+                    errorMessage.style.display = 'block';
+                }
+
+                return isValid;
+            }
+
+            // 收集表单数据 - 优化多选字段处理
+            function collectFormData() {
+                const data = {};
+
+                // 收集文本输入
+                const textInputs = ['name', 'advantages', 'improvements', 'summary'];
+                textInputs.forEach(name => {
+                    const input = form.querySelector(`[name="${name}"]`);
+                    data[name] = input ? input.value.trim() : '';
+                });
+
+                // 收集单选题
+                const radioInputs = ['position', 'beforeLevel', 'afterLevel', 'goalAchievement', 'advancedInterest'];
+                radioInputs.forEach(name => {
+                    const checked = form.querySelector(`input[name="${name}"]:checked`);
+                    if (checked) {
+                        if (checked.value === 'other') {
+                            const otherInput = checked.closest('.radio-option').querySelector('.other-input');
+                            data[name] = otherInput ? otherInput.value.trim() : 'other';
+                        } else {
+                            data[name] = checked.value;
+                        }
+                    }
+                });
+
+                // 收集多选题 - 优化格式
+                const checkboxGroups = ['helpfulSections', 'futureInterests', 'followResources'];
+                checkboxGroups.forEach(name => {
+                    const checked = form.querySelectorAll(`input[name="${name}"]:checked`);
+                    const values = [];
+                    checked.forEach(input => {
+                        if (input.value === 'other') {
+                            const otherInput = input.closest('.checkbox-option').querySelector('.other-input');
+                            if (otherInput && otherInput.value.trim()) {
+                                values.push(otherInput.value.trim());
+                            }
+                        } else {
+                            values.push(input.value);
+                        }
+                    });
+                    
+                    // 优化多选字段的输出格式
+                    if (values.length > 0) {
+                        // 使用换行符分隔，更适合多行文本字段
+                        data[name] = values.map((value, index) => `${index + 1}. ${value}`).join('\n');
+                    } else {
+                        data[name] = '';
+                    }
+                    
+                    debugLog(`多选字段 ${name}: ${JSON.stringify(values)} -> ${data[name]}`);
+                });
+
+                // 添加提交时间
+                data.submitTime = new Date().toLocaleString('zh-CN');
+
+                return data;
+            }
+
+            // 提交到Vika - 使用正确的字段名和优化的数据格式
+            async function submitToVika(formData) {
+                const url = `${VIKA_CONFIG.baseURL}/datasheets/${VIKA_CONFIG.datasheetId}/records`;
+                
+                const payload = {
+                    records: [{
+                        fields: {
+                            '提交时间': new Date().toISOString(),
+                            '姓名昵称': formData.name || '未填写',
+                            '岗位角色': formData.position || '',
+                            '岗位角色_详细': formData.positionOther || '',
+                            '课前了解程度': formData.beforeLevel || '',
+                            '课后了解程度': formData.afterLevel || '',
+                            '最有帮助环节': formData.helpfulSections || '',
+                            '课程优点反馈': formData.advantages || '',
+                            '改进建议': formData.improvements || '',
+                            '目标达成评价': formData.goalAchievement || '',
+                            '未来学习方向': formData.futureInterests || '',
+                            '进阶课程兴趣度': formData.advancedInterest || '',
+                            '关注学习资源': formData.followResources || '',
+                            '收获感受总结': formData.summary || ''
+                        }
+                    }]
+                };
+
+                debugLog(`准备提交的数据: ${JSON.stringify(payload, null, 2)}`);
+
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${VIKA_CONFIG.token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                debugLog(`API响应状态: ${response.status} ${response.statusText}`);
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    debugLog(`API错误响应: ${errorText}`);
+                    
+                    let errorData;
+                    try {
+                        errorData = JSON.parse(errorText);
+                    } catch (e) {
+                        errorData = { message: errorText };
+                    }
+                    
+                    throw new Error(errorData.message || `HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                debugLog(`API成功响应: ${JSON.stringify(result)}`);
+                return result;
+            }
+
+            // 初始化进度条
+            updateProgress();
+
+            // 为所有输入添加错误状态清除
+            document.querySelectorAll('.form-input, .radio-option, .checkbox-option').forEach(element => {
+                const input = element.querySelector ? element.querySelector('input') : element;
+                
+                input.addEventListener('input', function() {
+                    this.classList.remove('error');
+                    if (this.closest) {
+                        this.closest('.radio-option, .checkbox-option')?.classList.remove('error');
+                    }
+                });
+
+                input.addEventListener('change', function() {
+                    this.classList.remove('error');
+                    if (this.closest) {
+                        this.closest('.radio-option, .checkbox-option')?.classList.remove('error');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
